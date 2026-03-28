@@ -32,7 +32,17 @@
             sqlite
           ];
 
+          # NixOS環境用の設定
+          NIX_LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [
+            pkgs.stdenv.cc.cc
+            pkgs.openssl
+            pkgs.zlib
+          ];
+
           shellHook = ''
+            # NixOS環境でのRubyの動作に必要な環境変数を設定
+            export NIX_LD=${pkgs.lib.fileContents "${pkgs.stdenv.cc}/nix-support/dynamic-linker"}
+
             export HOME="''${HOME:-$(eval echo ~$(whoami))}"
             export GEM_HOME="$PWD/.gem"
             export PATH="$GEM_HOME/bin:$PATH"
