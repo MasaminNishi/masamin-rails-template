@@ -11,7 +11,7 @@ Ruby on Rails テンプレートリポジトリ。Nix Flakes で開発環境を�
 
 ## コマンド実行
 
-シェルコマンドは必ず `nix develop --command bash -c '...'` 経由で実行すること。
+シェルコマンドは必ず `nix develop -i --command bash -c '...'` 経由で実行すること。
 
 ## Nix への依存追加
 

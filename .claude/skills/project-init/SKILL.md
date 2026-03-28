@@ -17,13 +17,13 @@ allowed-tools: Bash, Read, Write, Edit, Glob, Grep
 ### 2. Rails gem のインストール
 
 ```bash
-nix develop --command bash -c 'gem install rails --no-document'
+nix develop -i --command bash -c 'gem install rails --no-document'
 ```
 
 ### 3. `rails new .` の実行
 
 ```bash
-nix develop --command bash -c 'rails new . --force --skip-test --css=tailwind'
+nix develop -i --command bash -c 'rails new . --force --skip-test --css=tailwind'
 ```
 
 - `--force` で既存ファイルの競合プロンプトをスキップする
@@ -45,11 +45,11 @@ minitest を RSpec に置き換え、faker と FactoryBot を導入する。
    - `faker`
 2. `bundle install` を実行:
    ```bash
-   nix develop --command bash -c 'bundle install'
+   nix develop -i --command bash -c 'bundle install'
    ```
 3. RSpec を初期化:
    ```bash
-   nix develop --command bash -c 'bin/rails generate rspec:install'
+   nix develop -i --command bash -c 'bin/rails generate rspec:install'
    ```
 4. `spec/rails_helper.rb` に以下の設定を追加:
    - FactoryBot のメソッドを直接使えるようにする:
